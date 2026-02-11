@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('weeks', function (Blueprint $table)
+        {
+            $table->id();
+            $table->string('name'); // "Kampweek 1"
+            $table->string('slug'); // "1"
+            $table->string('start_date'); // "4 juli"
+            $table->string('end_date'); // "11 juli"
+            $table->string('password'); // gehashed wachtwoord
+            $table->timestamps();
+        });
+    }
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('weeks');
+    }
+};
